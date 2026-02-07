@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+<title>Be My Valentine</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(to right,#ff758c,#ff7eb3);
+overflow:hidden;
+font-family:Arial;
+}
+
+.container{
+background:white;
+padding:18px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+width:92%;
+max-width:360px;
+z-index:2;
+}
+
+img{
+width:130px;
+height:130px;
+border-radius:50%;
+object-fit:cover;
+}
+
+h2{margin:8px 0}
+
+p{
+font-size:14px;
+line-height:1.4;
+}
+
+button{
+padding:12px 26px;
+border:none;
+border-radius:25px;
+margin:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+#yes{background:#ff4d6d;color:white}
+#no{background:#777;color:white;position:absolute}
+
+.msg{
+font-size:13px;
+margin:5px;
+color:#ff4d6d;
+}
+
+#result,#share,#love{display:none}
+
+.heart{
+position:absolute;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+.firework{
+position:absolute;
+font-size:26px;
+animation:boom 1s;
+}
+
+@keyframes boom{
+0%{transform:scale(0)}
+100%{transform:scale(2);opacity:0}
+}
+
+.rose{
+position:absolute;
+animation:rose 6s linear;
+}
+
+@keyframes rose{
+0%{top:-10%}
+100%{top:110%}
+}
+
+#love{
+font-size:22px;
+color:#ff4d6d;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3">
+</audio>
+
+<div class="container">
+
+<img src="PHOTO_URL">
+
+<h2>💖 Saumya ji 💖</h2>
+
+<p>
+You came into my life quietly, but now you mean everything to me.
+Your smile is my peace, your voice is my comfort, and your love is my strength.
+You are my today, my tomorrow, and my forever 💕
+</p>
+
+<div class="msg">💌 You are my favorite hello and hardest goodbye.</div>
+<div class="msg">💞 Even my bad days become beautiful because of you.</div>
+<div class="msg">🌹 My heart chose you — today, tomorrow, forever.</div>
+<div class="msg">😍 Warning: I might steal your kisses anytime 😘</div>
+
+<h3>Will you be my Valentine? 💘</h3>
+
+<button id="yes" onclick="yes()">YES</button>
+<button id="no" ontouchstart="moveNo()" onmouseover="moveNo()">NO</button>
+
+<div id="result">Yayyy 🥰 You won my heart forever 💕</div>
+<div id="love"></div>
+
+<br>
+
+<button id="share" onclick="shareWhatsApp()" style="background:#25D366;color:white">
+Share on WhatsApp 💚
+</button>
+
+</div>
+
+<script>
+
+function yes(){
+document.getElementById("music").play();
+document.getElementById("result").style.display="block";
+document.getElementById("share").style.display="inline-block";
+typeLove();
+roses();
+
+for(let i=0;i<20;i++){
+ let f=document.createElement("div");
+ f.className="firework";
+ f.innerHTML="🎆";
+ f.style.left=Math.random()*100+"%";
+ f.style.top=Math.random()*100+"%";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),1000);
+}
+}
+
+function typeLove(){
+let text="Welcome Saumya Rao to Nitin Hearts ❤️";
+let i=0;
+let love=document.getElementById("love");
+love.style.display="block";
+love.innerHTML="";
+let interval=setInterval(()=>{
+ love.innerHTML+=text.charAt(i);
+ i++;
+ if(i>=text.length) clearInterval(interval);
+},120);
+}
+
+function roses(){
+setInterval(()=>{
+ let r=document.createElement("div");
+ r.className="rose";
+ r.innerHTML="🌹";
+ r.style.left=Math.random()*100+"%";
+ document.body.appendChild(r);
+ setTimeout(()=>r.remove(),6000);
+},700);
+}
+
+function moveNo(){
+let x=Math.random()*(window.innerWidth-80);
+let y=Math.random()*(window.innerHeight-80);
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+function shareWhatsApp(){
+let t="I just said YES to being your Valentine 😘❤️";
+window.open("https://wa.me/?text="+encodeURIComponent(t));
+}
+
+// hearts
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(18+Math.random()*18)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+},350);
+
+</script>
+
+</body>
+</html>
